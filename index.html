@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asbir Vkp - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --text-dark: #1e293b;
+            --text-medium: #475569;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f1f5f9;
+            color: var(--text-dark);
+            line-height: 1.5;
+            font-size: 11pt;
+        }
+
+        .resume-container {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: var(--bg-card);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Header */
+        .header {
+            background: var(--accent-gradient);
+            padding: 2.5rem 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 1.25rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 2rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 2.5rem;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 1.75rem;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* Summary */
+        .summary {
+            font-size: 1rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.35rem;
+        }
+
+        .experience-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .experience-date {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+        }
+
+        .experience-company {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .experience-desc li {
+            margin-bottom: 0.25rem;
+            padding-left: 0.5rem;
+        }
+
+        /* Projects */
+        .project-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .project-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-tech {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .project-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.35rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            padding-left: 2rem;
+            border-left: 1px solid var(--border);
+        }
+
+        .skill-category {
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-category-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .skill-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-medium);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .education-degree {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .education-school {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .education-year {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Highlights */
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .highlight-icon {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .resume-container {
+                box-shadow: none;
+                max-width: none;
+            }
+
+            .content {
+                grid-template-columns: 1fr 250px;
+            }
+        }
+
+        /* Download Button (hidden when printing) */
+        .download-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+        }
+
+        @media print {
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="name">Asbir Vkp</h1>
+                <p class="title">Vibe Coder & Creative Technologist</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:asbirwork@gmail.com">asbirwork@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+917676816481">+91 76768 16481</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Bangalore, India</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <main>
+                <!-- Summary -->
+                <section class="section">
+                    <h2 class="section-title">About</h2>
+                    <p class="summary">
+                        Vibe coder and product builder with expertise in modern web technologies, AI integration, and fintech applications. 
+                        I specialize in rapidly transforming ideas into polished, scalable products. My unique blend of finance background 
+                        and technical skills enables me to build commercially viable solutions. Passionate about AI-native development, 
+                        trading systems, and developer tools.
+                    </p>
+                </section>
+
+                <!-- Experience -->
+                <section class="section">
+                    <h2 class="section-title">Experience</h2>
+                    
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Full Stack Developer & AI Engineer</h3>
+                            <span class="experience-date">2023 — Present</span>
+                        </div>
+                        <p class="experience-company">Independent / Freelance</p>
+                        <ul class="experience-desc">
+                            <li>• Built AI-powered applications using Next.js, OpenAI API, and LangChain</li>
+                            <li>• Developed trading dashboards and market analysis tools for XAUUSD</li>
+                            <li>• Created SaaS boilerplates and developer tools used by 200+ startups</li>
+                            <li>• Implemented end-to-end features from database design to deployment</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Technical Consultant</h3>
+                            <span class="experience-date">2021 — 2023</span>
+                        </div>
+                        <p class="experience-company">FinTech & Trading Sector</p>
+                        <ul class="experience-desc">
+                            <li>• Developed automated trading systems and signal detection algorithms</li>
+                            <li>• Built real-time dashboards with WebSocket integration</li>
+                            <li>• Optimized trading strategies using data analysis and ML models</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-title">XAUUSD Trader</h3>
+                            <span class="experience-date">2019 — Present</span>
+                        </div>
+                        <p class="experience-company">Self-Employed</p>
+                        <ul class="experience-desc">
+                            <li>• Active gold trader with consistent profitability in XAUUSD markets</li>
+                            <li>• Developed proprietary trading strategies and risk management systems</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section class="section">
+                    <h2 class="section-title">Featured Projects</h2>
+                    
+                    <div class="project-item">
+                        <h3 class="project-name">
+                            Czar AI Assistant
+                            <span class="project-tech">Next.js • OpenAI • LangChain</span>
+                        </h3>
+                        <p class="project-desc">Fully autonomous AI assistant with voice interaction, multi-platform integration, and intelligent memory. Handles automation, scheduling, and daily workflows.</p>
+                    </div>
+
+                    <div class="project-item">
+                        <h3 class="project-name">
+                            GoldScope Pro
+                            <span class="project-tech">React • TradingView • WebSocket</span>
+                        </h3>
+                        <p class="project-desc">Real-time XAUUSD trading dashboard with AI-powered signal detection, smart alerts, and performance analytics for serious traders.</p>
+                    </div>
+
+                    <div class="project-item">
+                        <h3 class="project-name">
+                            LaunchStack
+                            <span class="project-tech">Next.js • Stripe • PostgreSQL</span>
+                        </h3>
+                        <p class="project-desc">SaaS boilerplate enabling founders to ship in days. Pre-configured auth, payments, and AI features. Used by 200+ startups.</p>
+                    </div>
+
+                    <div class="project-item">
+                        <h3 class="project-name">
+                            SignalForge
+                            <span class="project-tech">Python • FastAPI • ML</span>
+                        </h3>
+                        <p class="project-desc">ML-powered market analysis tool processing 10M+ data points daily with 73% accuracy on short-term price predictions.</p>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="sidebar">
+                <!-- Skills -->
+                <section class="section">
+                    <h2 class="section-title">Skills</h2>
+                    
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Languages</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Go</span>
+                            <span class="skill-tag">Rust</span>
+                            <span class="skill-tag">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Frontend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">Tailwind</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Backend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">GraphQL</span>
+                            <span class="skill-tag">tRPC</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">AI & ML</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">OpenAI</span>
+                            <span class="skill-tag">LangChain</span>
+                            <span class="skill-tag">Pinecone</span>
+                            <span class="skill-tag">AI Agents</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category-title">Cloud</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Vercel</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Supabase</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Education -->
+                <section class="section">
+                    <h2 class="section-title">Education</h2>
+                    
+                    <div class="education-item">
+                        <div class="education-degree">Bachelor's in Finance</div>
+                        <div class="education-school">Dr. C.V. Raman University</div>
+                        <div class="education-year">2013 — 2016</div>
+                    </div>
+
+                    <div class="education-item">
+                        <div class="education-degree">Higher Secondary (12th)</div>
+                        <div class="education-school">S.A.B.T.M.H.S.S</div>
+                        <div class="education-year">2013</div>
+                    </div>
+
+                    <div class="education-item">
+                        <div class="education-degree">Secondary (10th)</div>
+                        <div class="education-school">PES Vidyalaya, Kerala</div>
+                        <div class="education-year">2011</div>
+                    </div>
+                </section>
+
+                <!-- Highlights -->
+                <section class="section">
+                    <h2 class="section-title">Highlights</h2>
+                    
+                    <div class="highlight-item">
+                        <span class="highlight-icon">🚀</span>
+                        <span>15+ products built and deployed</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-icon">👥</span>
+                        <span>50K+ users reached</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-icon">💰</span>
+                        <span>Active XAUUSD trader</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-icon">🤖</span>
+                        <span>AI-native development advocate</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-icon">⚡</span>
+                        <span>Rapid prototyping specialist</span>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <button class="download-btn" onclick="window.print()">📄 Download PDF</button>
+</body>
+</html>
